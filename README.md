@@ -60,20 +60,51 @@ Work on a single package with pnpm filters, e.g. `pnpm --filter @studio/web dev`
 
 ## Using the design system
 
-Import shared components and the Tailwind preset from `@studio/ui`:
+`@studio/ui` is the shared design-system starter — **tokens + accessible components**
+built once and reused across every product. See them all in the live gallery at **`/gallery`**
+(run `pnpm dev` and open http://localhost:3000/gallery).
 
-```tsx
-import { Button } from "@studio/ui";
-
-<Button>Start a product</Button>
-<Button variant="secondary">Read the docs</Button>;
-```
+### 1. Wire up the tokens (one line)
 
 ```ts
 // tailwind.config.ts
 import preset from "@studio/ui/tailwind-preset";
 export default { presets: [preset], content: ["./src/**/*.{ts,tsx}"] };
 ```
+
+The preset injects the token layer for you — no CSS to import. Colors resolve from CSS
+variables (`hsl(var(--token) / <alpha-value>)`), so opacity modifiers keep working
+(`bg-accent/10`) **and** a single `.dark` class on `<html>` reskins the whole tree.
+
+**Semantic color tokens** (light + dark): `background` · `foreground` · `card` · `muted` ·
+`primary` · `secondary` · `accent` · `success` · `destructive` · `border` · `input` · `ring`
+(each with a `-foreground` pair where it applies). Plus `--radius` (drives `rounded-sm/md/lg`)
+and elevation (`shadow-sm/DEFAULT/md/lg`).
+
+### 2. Use the components
+
+```tsx
+import { Button, Card, CardHeader, CardTitle, Input, Label, Badge } from "@studio/ui";
+
+<Button variant="primary" size="lg">
+  Start a product
+</Button>;
+```
+
+| Component                  | Notes                                                       |
+| -------------------------- | ----------------------------------------------------------- |
+| `Button` / `buttonClasses` | 4 variants × 3 sizes; focus ring + disabled state           |
+| `Input`, `Label`           | Labelled, themeable, `aria-invalid` styling                 |
+| `Card` (+ header/title/…)  | Composable surface parts                                    |
+| `Badge`                    | Status/label pills, 5 variants                              |
+| `Container`, `Stack`       | Layout primitives (max-width + flex stack)                  |
+| `Navbar`, `NavLink`        | Labelled `<nav>` landmark + active link                     |
+| `ThemeToggle`              | Client dark/light switch (+ `themeBootScript` for no-flash) |
+
+### 3. Dark mode
+
+Toggle `.dark` on `<html>` (the `ThemeToggle` component does this and persists the choice).
+Inline `themeBootScript` in your document `<head>` to apply the saved theme before paint.
 
 ## CI
 

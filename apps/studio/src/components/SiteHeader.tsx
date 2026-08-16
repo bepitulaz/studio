@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { buttonClasses } from "@studio/ui";
 import { nav, studio } from "../lib/content";
 
@@ -22,6 +23,12 @@ export function SiteHeader() {
               {item.label}
             </a>
           ))}
+          <Link
+            href="/gallery"
+            className={`rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground ${focusRing}`}
+          >
+            Design system
+          </Link>
         </nav>
 
         <a href={`mailto:${studio.contactEmail}`} className={buttonClasses("primary", "px-4 py-2")}>
