@@ -4,8 +4,7 @@
 
 :root {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-html {
+  --font-mono: ui-monospace, "SFMono-Regular", "Menlo", monospace;
+  /* Light is the v1 default; the design system also ships a `.dark` theme. */
   color-scheme: light;
 }
