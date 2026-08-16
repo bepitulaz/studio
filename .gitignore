@@ -17,3 +17,9 @@ dist/
 .DS_Store
 *.log
 coverage/
+
+# harness-local
+.claude/
+
+# next generated
+next-env.d.ts
