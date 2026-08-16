@@ -1,0 +1,14 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm 11 gates installs on approving each dependency's build script and exits
+# non-zero until you do. esbuild/sharp/unrs-resolver need theirs. The scoped
+# `onlyBuiltDependencies` allowlist is not honored reliably in this pnpm version,
+# so we opt into running build scripts (the pre-pnpm-10 default). Safe here: we
+# control the dependency set and commit pnpm-lock.yaml.
+dangerouslyAllowAllBuilds: true
+
+# Turbo sequences tasks; skip pnpm's implicit pre-script install check so a single
+# `turbo run` doesn't trigger a redundant install on every package.
+verifyDepsBeforeRun: false
